@@ -1,0 +1,36 @@
+{
+  "status": "FAILED",
+  "authorized_cases": [
+    "case_002",
+    "case_003",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012"
+  ],
+  "completed_cases": [
+    "case_002"
+  ],
+  "cases": {
+    "case_002": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1729.0344725000014,
+      "E_percent": 99.15743190471312
+    }
+  },
+  "current_case": "case_003",
+  "current_model": "carreau_yasuda",
+  "master_log": "/home/exouser/project/dataset/logs/batch_002_012_20261201T065211_120960796Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/batch/batch_002_012_20261201T065211_120960796Z.status.json",
+  "pipeline_exit_code": 2,
+  "solver_exit_code": 2,
+  "reason": "BatchFailure: Model failed convergence or unchanged acceptance checks",
+  "elapsed_wall_s": 7525.961340151001,
+  "error_phase": "SOLVER_NONCONVERGENCE_OR_FAILURE",
+  "case001_and_validation_unchanged": true
+}

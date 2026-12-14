@@ -1,0 +1,514 @@
+{
+  "status": "COMPLETED_WITH_PENDING_REVIEW",
+  "authorized_cases": [
+    "case_021",
+    "case_022",
+    "case_023",
+    "case_024",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_028",
+    "case_029",
+    "case_030",
+    "case_031",
+    "case_032",
+    "case_033",
+    "case_034",
+    "case_035",
+    "case_036",
+    "case_037",
+    "case_038",
+    "case_039",
+    "case_040",
+    "case_041",
+    "case_042",
+    "case_043",
+    "case_044",
+    "case_045",
+    "case_046",
+    "case_047",
+    "case_048",
+    "case_049",
+    "case_050"
+  ],
+  "excluded_pending_cases": [
+    "case_003",
+    "case_016",
+    "case_020"
+  ],
+  "preserved_accepted_cases": [
+    "case_001",
+    "case_002",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012",
+    "case_013",
+    "case_014",
+    "case_015",
+    "case_017",
+    "case_018",
+    "case_019"
+  ],
+  "accepted_cases": [
+    "case_021",
+    "case_022",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_029",
+    "case_030",
+    "case_032",
+    "case_033",
+    "case_034",
+    "case_036",
+    "case_037",
+    "case_038",
+    "case_040",
+    "case_041",
+    "case_042",
+    "case_044",
+    "case_045",
+    "case_046",
+    "case_048",
+    "case_049",
+    "case_050"
+  ],
+  "pending_review_cases": [
+    "case_023",
+    "case_024",
+    "case_028",
+    "case_031",
+    "case_035",
+    "case_039",
+    "case_043",
+    "case_047"
+  ],
+  "processed_cases": [
+    "case_021",
+    "case_022",
+    "case_023",
+    "case_024",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_028",
+    "case_029",
+    "case_030",
+    "case_031",
+    "case_032",
+    "case_033",
+    "case_034",
+    "case_035",
+    "case_036",
+    "case_037",
+    "case_038",
+    "case_039",
+    "case_040",
+    "case_041",
+    "case_042",
+    "case_043",
+    "case_044",
+    "case_045",
+    "case_046",
+    "case_047",
+    "case_048",
+    "case_049",
+    "case_050"
+  ],
+  "cases": {
+    "case_021": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4051.2459635620007,
+      "E_percent": 10.178738473125081,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_022": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1698.7340645140002,
+      "E_percent": 98.6735415664942,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_023": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 5753.361936821,
+      "E_percent": 29.94798153619816,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.725252069652602e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.6,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.7251767508949612e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_023/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_024": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10902.130654390001,
+      "E_percent": 17.640440416497565,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.4804872999661656e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.799999999999999,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.48039522239557e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_024/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_025": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4037.5732281540004,
+      "E_percent": 10.126598473850573,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_026": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1694.5338466609974,
+      "E_percent": 98.97287344030443,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_027": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1758.9669351800003,
+      "E_percent": 30.100160395338616,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_028": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10951.461924866002,
+      "E_percent": 17.86151272689943,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 5.601055627264883e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.6,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 5.599179781933259e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_028/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_029": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4286.247280372998,
+      "E_percent": 10.381644224959249,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_030": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1830.7583549670017,
+      "E_percent": 98.81828485374588,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_031": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 5742.9858880610045,
+      "E_percent": 30.150342560033366,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.2596083379595747e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.7,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.25959463811635e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_031/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_032": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 2863.1722422309977,
+      "E_percent": 17.818036493141104,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_033": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4288.069864835001,
+      "E_percent": 10.23026617223515,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_034": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 2052.5230154189994,
+      "E_percent": 30.140374970075467,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_035": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10954.351073217003,
+      "E_percent": 17.782074249769565,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.513017157630057e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.7,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.512901142230839e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_035/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_036": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4416.191540957996,
+      "E_percent": 10.035752835512408,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_037": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1628.8269693019975,
+      "E_percent": 98.90731315681117,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_038": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1692.0948010540014,
+      "E_percent": 30.528125927460994,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_039": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10944.261749061,
+      "E_percent": 18.251593454712918,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.1917778975086133e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.6,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.1892439997379617e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_039/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_040": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4022.2854026819987,
+      "E_percent": 9.923003783383884,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_041": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1662.2750088739995,
+      "E_percent": 98.74370853550805,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_042": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1727.275422042003,
+      "E_percent": 30.50788005526472,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_043": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10938.436664768,
+      "E_percent": 18.08313524448477,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 1.3321229270363362e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.6,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 1.3304593806552207e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_043/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_044": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 3638.765142954988,
+      "E_percent": 9.812843845290972,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_045": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1630.4812807389972,
+      "E_percent": 98.42344224809285,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_046": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1921.361118449,
+      "E_percent": 30.44723119870193,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_047": {
+      "status": "PENDING_REVIEW",
+      "case_wall_s": 10950.049771339996,
+      "E_percent": 17.838385129675775,
+      "pending_models": {
+        "carreau_yasuda": {
+          "failed_metric": "single_step_viscosity_relative_L2_change",
+          "failed_value": 4.445149858211802e-07,
+          "threshold": 1e-07,
+          "failed_time_s": 14.899999999999999,
+          "failed_check_times_s": [
+            14.6,
+            14.7,
+            14.799999999999999,
+            14.899999999999999,
+            15.0
+          ],
+          "final_value": 4.4401630090999963e-07,
+          "other_final_five_checks_passed": true,
+          "normalization": "L2(mu_now-mu_previous_step)/L2(mu_now), active materials 1/3/4",
+          "original_solver_status": "NONCONVERGED_MAX_PHYSICAL_TIME",
+          "solver_exit_code": 2,
+          "physical_time_s": 15,
+          "output_path": "/home/exouser/project/dataset/cases/case_047/carreau_yasuda"
+        }
+      },
+      "reused": false
+    },
+    "case_048": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 4153.554430862991,
+      "E_percent": 9.597387961168533,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_049": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1628.585261758999,
+      "E_percent": 98.85453134224127,
+      "pending_models": {},
+      "reused": false
+    },
+    "case_050": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1596.0965177780017,
+      "E_percent": 31.364226227906748,
+      "pending_models": {},
+      "reused": false
+    }
+  },
+  "current_case": null,
+  "current_model": null,
+  "master_log": "/home/exouser/project/dataset/logs/through50_021_050_20261203T042518_952071374Z.master.log",
+  "pending_index": "/home/exouser/project/dataset/pending_review.csv",
+  "pipeline_exit_code": 0,
+  "solver_exit_code": 0,
+  "reason": "All 30 cases processed under explicit accepted/pending policy; pending cases excluded from accepted training data.",
+  "elapsed_wall_s": 135417.426351149,
+  "accepted_and_historical_pending_unchanged": true
+}

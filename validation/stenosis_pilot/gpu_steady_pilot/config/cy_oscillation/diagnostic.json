@@ -1,0 +1,39 @@
+{
+  "scope": "N100 CY only; observational oscillation diagnostic, not steady verification",
+  "prior_run": "results/grid_domain_run_20261130T060015_922670Z/base/CY/N100",
+  "accepted_newtonian": "results/grid_domain_run_20261130T060015_922670Z/base/Newtonian/N100",
+  "restart": "fresh_rest_replay",
+  "restart_reason": "Prior CY case has no restart/checkpoint or D2Q9 population state. Macroscopic raw_field.csv cannot reproduce its exact state.",
+  "N": 100,
+  "dt_s": 0.000004,
+  "dx_m": 0.00003,
+  "trace_windows": [[500000, 500063], [1000000, 1000063]],
+  "sampling_reason": "Saved adjacent-viscosity and closure failures are already present at 2 s and essentially unchanged from 4 through 15 s. Sample both parities at 2 s and 4 s; do not extend the failed 15 s run.",
+  "diagnostic_maximum_steps": 1000063,
+  "diagnostic_maximum_physical_time_s": 4.000252,
+  "wall_timeout_s": 3600,
+  "stages": ["before_collision", "after_collision_before_stream", "completed_after_boundaries"],
+  "stage_explanation": "Pinned SuperLattice::collideAndStream is exactly collide(); stream(). During trace windows only, call those same methods separately with read-only sampling and synchronization between them. Pre-collision records at step k have populations from completed step k-1 and the previous collision record. After-collision records hold new collision inputs/OMEGA and collided populations before streaming. Completed records follow stream and all FD/Bouzidi boundary reconstruction. No population, OMEGA or solver update is changed.",
+  "stress_convention": "PiNeq is the actual OpenLB non-equilibrium kinetic second moment (xx,xy,yy) in lattice units from lbm<D2Q9>::computeStress; its norm uses computePiNeqNormSqr. Scaled_Pa columns multiply by rho_ref*(dx/dt)^2; these are raw kinetic stress moments, not reconstructed physical wall WSS. f0..f8 are OpenLB's stored shifted D2Q9 populations, not physical unshifted distributions.",
+  "two_step_pattern_criteria": {
+    "minimum_consecutive_samples": 64,
+    "local_mu_lag1_relative_amplitude_min": 1e-7,
+    "local_mu_lag2_relative_max": 1e-7,
+    "maximum_lag2_over_lag1": 0.01,
+    "minimum_alternating_successive_increment_fraction": 0.95,
+    "interpretation": "Diagnostic pattern criteria, not relaxed acceptance tolerances. Relative amplitudes divide by maximum absolute viscosity in the same window and cell. A meaningful adjacent difference must exceed the existing 1e-7 viscosity-change threshold, and same-parity differences must be below it, with lag2/lag1 <=0.01. Report all fields even when small near-zero stresses fail this diagnostic classification. Finite numerical noise or exact inequality alone never proves a cycle. No steady PASS is issued."
+  },
+  "unchanged_acceptance": {
+    "velocity_relative_L2": 1e-8,
+    "WSS_relative_L2": 1e-6,
+    "pressure_drop_relative_change": 1e-7,
+    "viscosity_relative_L2": 1e-7,
+    "single_step_viscosity_relative_L2": 1e-7,
+    "poststream_law_residual_over_mu0": 1e-6,
+    "same_collision_law_max_abs_Pa_s": 1e-10,
+    "required_consecutive_checks": 5,
+    "maximum_Mach": 0.05,
+    "maximum_density_span": 0.01
+  },
+  "outputs": "Compact cell traces, periodic original convergence diagnostics, pattern metrics, update-stage checks and authoritative result.json; no repeated full-field dumps. Newtonian, N200, steady-pilot and dataset execution are prohibited."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "SUBMITTING_ONE_CY_TEST",
+  "case_id": "case_003",
+  "model": "CY",
+  "session": "dataset_case003_cy_half_dt",
+  "master_log": "/home/exouser/project/dataset/logs/case003_cy_half_dt_20261201T192259_072746324Z.master.log",
+  "output": "/home/exouser/project/dataset/cases/case_003/cy_half_dt_test/run_20261201T192259_072746324Z",
+  "dataset_row_added": false
+}

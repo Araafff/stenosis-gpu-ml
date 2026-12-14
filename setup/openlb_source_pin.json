@@ -1,0 +1,84 @@
+{
+  "repository": "https://gitlab.com/openlb/release.git",
+  "official_repository_reference": "https://www.openlb.net/download/",
+  "commit": "4b911c38b0f94b52eaed8639900aefa38910b687",
+  "citation_version": "1.9.0",
+  "description": "Official post-release Git revision; not the installed release archive",
+  "compile_definition": "FEATURE_GPU_CYCLIC_BRANCHING",
+  "make_configuration_equivalent": "FEATURES := GPU_CYCLIC_BRANCHING",
+  "precision": "double",
+  "CUDA_ARCH": 80,
+  "platforms_GPU": [
+    "CPU_SISD",
+    "GPU_CUDA"
+  ],
+  "platforms_CPU": [
+    "CPU_SISD"
+  ],
+  "VMM_required": false,
+  "evidence": {
+    "src/core/platform/gpu/cyclicAccessor.h": {
+      "sha256": "7e422246ba3a7c53c90f76c6039e5be7ed332e618182d89efbff501a2800b292",
+      "lines": {
+        "FEATURE_GPU_CYCLIC_BRANCHING": [
+          55,
+          61
+        ],
+        "CyclicStrategy::Branching": [
+          62,
+          66,
+          89
+        ],
+        "device::malloc": [],
+        "cudaMalloc": [],
+        "alignedCount": [],
+        "cuMemCreate": []
+      }
+    },
+    "src/core/platform/gpu/cuda/column.hh": {
+      "sha256": "935e488e1f5734f48755f8bad7f098716c92cea3a6a88c918048e83ddd50dc18",
+      "lines": {
+        "FEATURE_GPU_CYCLIC_BRANCHING": [],
+        "CyclicStrategy::Branching": [
+          219
+        ],
+        "device::malloc": [
+          227
+        ],
+        "cudaMalloc": [],
+        "alignedCount": [
+          237,
+          280,
+          286
+        ],
+        "cuMemCreate": [
+          264
+        ]
+      }
+    },
+    "src/core/platform/gpu/cuda/device.hh": {
+      "sha256": "75779119400b8fd9b8ff65c46b5833cae74f17dd8a24c8b5236d763ffda6d643",
+      "lines": {
+        "FEATURE_GPU_CYCLIC_BRANCHING": [],
+        "CyclicStrategy::Branching": [],
+        "device::malloc": [],
+        "cudaMalloc": [
+          97
+        ],
+        "alignedCount": [],
+        "cuMemCreate": []
+      }
+    },
+    "config.git.mk": {
+      "sha256": "9c3fcb8030b0db6c43a5bcf8bb1838e1da446bc4bbf55ed02ecb6a182a4bd28b",
+      "lines": {
+        "FEATURE_GPU_CYCLIC_BRANCHING": [],
+        "CyclicStrategy::Branching": [],
+        "device::malloc": [],
+        "cudaMalloc": [],
+        "alignedCount": [],
+        "cuMemCreate": []
+      }
+    }
+  }
+}

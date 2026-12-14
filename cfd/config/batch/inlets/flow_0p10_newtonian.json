@@ -1,0 +1,14 @@
+{
+  "source": "Independent 1D fully developed equal-flow profile; no OpenLB flow outputs used",
+  "Umean_m_per_s": 0.1,
+  "q_m2_per_s": 0.00030000000000000003,
+  "pressure_gradient_Pa_per_m": 466.6666666666667,
+  "nodal_flux_normalization": 1.000100010001,
+  "rheology_parameters": {
+    "mu0_Pa_s": 0.16,
+    "muinf_Pa_s": 0.0035,
+    "lambda_s": 8.2,
+    "a": 0.64,
+    "n": 0.2128
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "openlb_root": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source",
+  "openlb_version": "4b911c38b0f94b52eaed8639900aefa38910b687",
+  "conda_environment": "farzana",
+  "backend": "GPU_CUDA; double; non-VMM FEATURE_GPU_CYCLIC_BRANCHING",
+  "threads": 8,
+  "H_m": 0.003,
+  "density_kg_per_m3": 1060.0,
+  "Umean_m_per_s": 0.01,
+  "target_q_m2_per_s": 3e-05,
+  "newtonian_mu_Pa_s": 0.0035,
+  "mu0_Pa_s": 0.16,
+  "muinf_Pa_s": 0.0035,
+  "lambda_s": 8.2,
+  "a": 0.64,
+  "n": 0.2128,
+  "reference_DOI": "10.3389/fphys.2021.718540",
+  "geometry": {
+    "shape": "symmetric raised cosine; bottom=b(x), top=H-b(x), b=S*H*(1+cos(pi*(x/H-8)))/4 for |x/H-8|<=1, zero elsewhere",
+    "height_reduction_fraction": 0.4,
+    "centre_x_over_H": 8.0,
+    "half_length_over_H": 1.0,
+    "base_x_limits_over_H": [
+      0.0,
+      20.0
+    ],
+    "extended_x_limits_over_H": [
+      -4.0,
+      28.0
+    ],
+    "measurement_coordinates": "Fixed world x/H; the stenosis and measurement sections never translate during extension"
+  },
+  "resolutions": [
+    100
+  ],
+  "control_resolution": null,
+  "dt_times_N_squared_s": 0.02,
+  "monitor_interval_s": 0.1,
+  "maximum_time_s": 15.0,
+  "velocity_relative_L2_tolerance": 1e-08,
+  "wss_relative_L2_tolerance": 1e-06,
+  "pressure_drop_relative_tolerance": 1e-07,
+  "viscosity_relative_L2_tolerance": 1e-07,
+  "single_step_viscosity_relative_L2_tolerance": 1e-07,
+  "poststream_law_residual_over_mu0_tolerance": 1e-06,
+  "required_consecutive_checks": 5,
+  "maximum_Mach": 0.05,
+  "maximum_relative_density_range": 0.01,
+  "upstream_reference_region_over_H": [
+    4.0,
+    5.0
+  ],
+  "downstream_comparison_region_over_H": [
+    9.0,
+    14.0
+  ],
+  "pressure_sections_over_H": [
+    5.0,
+    14.0
+  ],
+  "grid_wss_region_over_H": [
+    6.0,
+    14.0
+  ],
+  "wall_sampling": {
+    "start_x_over_H": 0.5,
+    "end_x_over_H": 19.5,
+    "intervals": 760
+  },
+  "acceptance": {
+    "mass_imbalance": 0.001,
+    "inlet_q_relative_error": 0.001,
+    "pressure_drop_grid_change": 0.02,
+    "wss_profile_relative_L2_grid_change": 0.05,
+    "E_grid_change_percentage_points": 1.0,
+    "extended_domain_pressure_drop_change": 0.02,
+    "extended_domain_downstream_WSS_change": 0.02,
+    "control_velocity_relative_L2": 0.01,
+    "control_pressure_gradient_relative_error": 0.01,
+    "control_wall_WSS_relative_error": 0.03,
+    "inlet_development_profile_relative_L2_change": 0.01
+  },
+  "output_formats": [
+    "csv.gz",
+    "csv",
+    "json",
+    "log",
+    "png"
+  ],
+  "figure_dpi": 300,
+  "scope": "Provisional dataset trial case_001 only; grid/domain independence not established",
+  "ramp_steps": 65536,
+  "ramp_time_s": 0.131072,
+  "GPU_block_allocation_limit_MiB": 2048,
+  "dt_s": 2e-06,
+  "dx_m": 3e-05,
+  "monitor_steps": 50000,
+  "authorized_cases": [
+    "case_001"
+  ],
+  "wall_time_timeout_s": null,
+  "time_policy": "No wall-clock timeout. Stop after five consecutive declared convergence checks, any invalid/setup/acceptance failure, or NONCONVERGED at original steady physical maximum 15 s. Diagnostic 4 s cap is not a production acceptance criterion.",
+  "ramp_steps_by_N": {
+    "100": 65536
+  },
+  "grid_domain_sensitivity": "PENDING; dataset trial is provisional",
+  "interrupted_CY_diagnostic_accepted_as_production": false,
+  "E_label": {
+    "threshold_percent": 10.0,
+    "positive_if": "E_percent > 10",
+    "positive_label": 1,
+    "negative_label": 0,
+    "definition": "100 * both-wall arc-length mean abs(abs(tau_CY)-abs(tau_Newtonian)) over [9H,14H] / Newtonian both-wall arc-length mean abs(tau) over [4H,5H].",
+    "threshold_origin": "Project classification threshold, not a new solver acceptance tolerance."
+  }
+}

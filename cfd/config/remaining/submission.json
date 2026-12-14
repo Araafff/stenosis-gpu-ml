@@ -1,0 +1,19 @@
+{
+  "session_name": "dataset_remaining_004_012",
+  "master_log": "/home/exouser/project/dataset/logs/remaining_004_012_20261201T225520_651183173Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/remaining/remaining_004_012_20261201T225520_651183173Z.status.json",
+  "authorized_cases": [
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012"
+  ],
+  "submitted_UTC": "2026-12-01T22:55:22.127131+00:00",
+  "preparation_sha256": "58cd021687dc070f6d5a525cd0b3c502ece17f67d774013d217b7d41f8ee7419",
+  "monitoring_requested": false
+}

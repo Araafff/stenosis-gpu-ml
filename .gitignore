@@ -1,0 +1,24 @@
+# Large data and generated output are not part of the repository
+data/
+**/build/
+**/output/
+**/logs/
+**/tmp/
+**/figures/
+**/animations/
+ml/runs/
+cfd/cases/
+*.csv.gz
+*.npz
+*.pt
+*.vtk
+*.vti
+*.png
+*.gif
+*.pdf
+*.pptx
+*.docx
+*.xlsx
+__pycache__/
+*.pyc
+.DS_Store

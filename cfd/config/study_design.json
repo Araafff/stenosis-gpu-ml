@@ -1,0 +1,44 @@
+{
+  "provisional": true,
+  "sampling_origin": "Exact 5 x 3 x 4 Cartesian combinations are our study design.",
+  "S_height_reduction": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "full_stenosis_length_m": [
+    0.003,
+    0.0045,
+    0.006
+  ],
+  "upstream_mean_velocity_m_s": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "q_definition": "q=Umean*H, per unit depth, m^2/s",
+  "geometry_fixed": {
+    "H_m": 0.003,
+    "domain_length_m": 0.06,
+    "centre_x_m": 0.024,
+    "symmetric_cosine": true
+  },
+  "ML_split_group": "geometry_id; all four flow rates for an identical shape must stay in one future group/split",
+  "references": [
+    {
+      "DOI": "10.3389/fphys.2021.718540",
+      "url": "https://doi.org/10.3389/fphys.2021.718540",
+      "title": "Comparison of Newtonian and Non-newtonian Fluid Models in Blood Flow Simulation in Patients With Intracranial Arterial Stenosis",
+      "role": "Blood rheology and Newtonian/non-Newtonian comparison context; exact case sampling is ours."
+    },
+    {
+      "DOI": "10.1016/j.euromechflu.2014.07.005",
+      "url": "https://doi.org/10.1016/j.euromechflu.2014.07.005",
+      "title": "Pulsatile flow of a shear-thinning model for blood through a two-dimensional stenosed channel",
+      "role": "2D stenosis comparison context; this project uses steady CY flow, not a reproduction of that pulsatile study or its constitutive model."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "scope": "One targeted N100 CY GPU streaming/FD feedback attribution test; no numerical correction applied",
+  "prior_run": "results/grid_domain_run_20261130T060015_922670Z/base/CY/N100",
+  "accepted_newtonian": "results/grid_domain_run_20261130T060015_922670Z/base/Newtonian/N100",
+  "restart": "fresh_rest_replay",
+  "restart_reason": "Prior CY case has no restart/checkpoint or D2Q9 population state. Macroscopic raw_field.csv cannot reproduce its exact state.",
+  "N": 100,
+  "dt_s": 4e-06,
+  "dx_m": 3e-05,
+  "trace_windows": [
+    [
+      500000,
+      500063
+    ],
+    [
+      1000000,
+      1000063
+    ]
+  ],
+  "sampling_reason": "Saved adjacent-viscosity and closure failures are already present at 2 s and essentially unchanged from 4 through 15 s. Sample both parities at 2 s and 4 s; do not extend the failed 15 s run.",
+  "diagnostic_maximum_steps": 1000063,
+  "diagnostic_maximum_physical_time_s": 4.000252,
+  "wall_timeout_s": 3600,
+  "stages": [
+    "before_collision",
+    "after_collision_before_stream",
+    "after_stream_before_boundaries",
+    "completed_after_boundaries"
+  ],
+  "stage_explanation": "Pinned SuperLattice::collideAndStream is exactly collide(); stream(). During trace windows only, call those same methods separately with read-only sampling and synchronization between them. Pre-collision records at step k have populations from completed step k-1 and the previous collision record. After-collision records hold new collision inputs/OMEGA and collided populations before streaming. Completed records follow stream and all FD/Bouzidi boundary reconstruction. No population, OMEGA or solver update is changed.",
+  "stress_convention": "PiNeq is the actual OpenLB non-equilibrium kinetic second moment (xx,xy,yy) in lattice units from lbm<D2Q9>::computeStress; its norm uses computePiNeqNormSqr. Scaled_Pa columns multiply by rho_ref*(dx/dt)^2; these are raw kinetic stress moments, not reconstructed physical wall WSS. f0..f8 are OpenLB's stored shifted D2Q9 populations, not physical unshifted distributions. The pre-boundary wall_apply_count is -1 (not sampled); it is never used for validity checks.",
+  "two_step_pattern_criteria": {
+    "minimum_consecutive_samples": 64,
+    "local_mu_lag1_relative_amplitude_min": 1e-07,
+    "local_mu_lag2_relative_max": 1e-07,
+    "maximum_lag2_over_lag1": 0.01,
+    "minimum_alternating_successive_increment_fraction": 0.95,
+    "interpretation": "Diagnostic pattern criteria, not relaxed acceptance tolerances. Relative amplitudes divide by maximum absolute viscosity in the same window and cell. A meaningful adjacent difference must exceed the existing 1e-7 viscosity-change threshold, and same-parity differences must be below it, with lag2/lag1 <=0.01. Report all fields even when small near-zero stresses fail this diagnostic classification. Finite numerical noise or exact inequality alone never proves a cycle. No steady PASS is issued."
+  },
+  "unchanged_acceptance": {
+    "velocity_relative_L2": 1e-08,
+    "WSS_relative_L2": 1e-06,
+    "pressure_drop_relative_change": 1e-07,
+    "viscosity_relative_L2": 1e-07,
+    "single_step_viscosity_relative_L2": 1e-07,
+    "poststream_law_residual_over_mu0": 1e-06,
+    "same_collision_law_max_abs_Pa_s": 1e-10,
+    "required_consecutive_checks": 5,
+    "maximum_Mach": 0.05,
+    "maximum_density_span": 0.01
+  },
+  "outputs": "Compact staged cell traces (19 cells), actual FD inputs, incoming-population provenance, unchanged-baseline comparisons, original convergence/validity diagnostics and terminal result.json. No steady PASS.",
+  "baseline_run": "results/cy_oscillation_run_20261130T081033_352772Z",
+  "numerical_setting_changes": [],
+  "correction_disposition": "Cause not yet uniquely identified; no unproven solver fix. Reuse the unchanged baseline and run only one observational replay, with raw streaming and actual FD input capture.",
+  "missing_evidence": "Prior trace combines propagation and endpoint reconstruction. It lacks raw streamed populations before PostStream processors, actual FD velocity-gradient inputs, and four diagonal populations needed to close incoming D2Q9 streaming at the worst interior cell.",
+  "evidence": {
+    "worst_location_mm": [
+      0.06,
+      1.5
+    ],
+    "pre_collision_Omega_map_derivatives_for_fixed_populations": [
+      0.10604882208538959,
+      0.09174397034038509
+    ],
+    "interpretation": "Both fixed-population derivatives are positive and <1, so the scalar old-OMEGA update alone does not demonstrate a flip instability. Alternating input stress and inlet FD reconstruction indicate a coupled spatial/boundary loop; causality is not proven.",
+    "inlet_completed_PiNeq_xx_even_odd_lattice": [
+      9.357877873e-08,
+      -1.124469054e-07
+    ],
+    "inlet_mu_even_odd_Pa_s": [
+      0.109151625695,
+      0.104051266669
+    ]
+  },
+  "native_observer": "Read-only PostStream priority -3 at 19 selected cells, before wall audit -2, Bouzidi -1 and FD 0. Actual FD arguments are copied immediately before its existing OMEGA/population reconstruction. Observation fields only; installed collision and boundary equations unchanged.",
+  "points_count": 19,
+  "references": [
+    {
+      "url": "https://openlb.gitlab.io/release/api/d5/d59/nonNewtonianBGKdynamics_8h_source.html",
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/dynamics/nonNewtonianBGKdynamics.h",
+      "lines": "104-146",
+      "finding": "Installed OmegaFromCell computes shear from old local OMEGA and PiNeq, evaluates the CY law, then uses new OMEGA in BGK. The local source matches the documented update."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/utilities/finiteDifference2D.h",
+      "lines": "90-151",
+      "finding": "Native normal derivative uses the boundary point and two inward neighbours."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/utilities/finiteDifference.h",
+      "lines": "39-45",
+      "finding": "boundaryGradient = (-3*u0+4*u1-u2)/2."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/boundary/boundaryPostProcessors2D.hh",
+      "lines": "40-73",
+      "finding": "Native straight FD boundary reconstructs non-equilibrium stress from velocity gradients and local OMEGA, consistent with the port."
+    }
+  ]
+}

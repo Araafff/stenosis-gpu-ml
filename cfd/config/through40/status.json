@@ -1,0 +1,81 @@
+{
+  "status": "FAILED",
+  "excluded_pending_cases": [
+    "case_003",
+    "case_016"
+  ],
+  "preserved_accepted_cases": [
+    "case_001",
+    "case_002",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012",
+    "case_013",
+    "case_014",
+    "case_015"
+  ],
+  "authorized_cases": [
+    "case_017",
+    "case_018",
+    "case_019",
+    "case_020",
+    "case_021",
+    "case_022",
+    "case_023",
+    "case_024",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_028",
+    "case_029",
+    "case_030",
+    "case_031",
+    "case_032",
+    "case_033",
+    "case_034",
+    "case_035",
+    "case_036",
+    "case_037",
+    "case_038",
+    "case_039",
+    "case_040"
+  ],
+  "completed_cases": [
+    "case_017",
+    "case_018",
+    "case_019"
+  ],
+  "cases": {
+    "case_017": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 3951.649339162017,
+      "E_percent": 10.228119883569654
+    },
+    "case_018": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1748.0884888909932,
+      "E_percent": 98.91318372393673
+    },
+    "case_019": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1964.3366765130195,
+      "E_percent": 29.945013348916564
+    }
+  },
+  "current_case": "case_020",
+  "current_model": "carreau_yasuda",
+  "master_log": "/home/exouser/project/dataset/logs/through40_017_040_20261202T194755_817074865Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/through40/through40_017_040_20261202T194755_817074865Z.status.json",
+  "pipeline_exit_code": 2,
+  "solver_exit_code": 2,
+  "reason": "BatchFailure: Model failed convergence or unchanged acceptance checks",
+  "elapsed_wall_s": 19069.30955397099,
+  "error_phase": "SOLVER_NONCONVERGENCE_OR_FAILURE",
+  "accepted_and_pending_cases_unchanged": true
+}

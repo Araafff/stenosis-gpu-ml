@@ -1,0 +1,141 @@
+{
+  "scope": "Bounded N100 CY GPU half-timestep sensitivity; not steady verification",
+  "prior_run": "results/grid_domain_run_20261130T060015_922670Z/base/CY/N100",
+  "accepted_newtonian": "results/grid_domain_run_20261130T060015_922670Z/base/Newtonian/N100",
+  "restart": "fresh_rest_replay",
+  "restart_reason": "No compatible population checkpoint exists; a fresh rest start is required, and a dt change would require an explicitly justified distribution transformation. No macroscopic CSV is used for initialization.",
+  "N": 100,
+  "dt_s": 2e-06,
+  "dx_m": 3e-05,
+  "trace_windows": [
+    [
+      999937,
+      1000000
+    ],
+    [
+      1999937,
+      2000000
+    ]
+  ],
+  "sampling_reason": "Saved adjacent-viscosity and closure failures are already present at 2 s and essentially unchanged from 4 through 15 s. Sample both parities at 2 s and 4 s; do not extend the failed 15 s run.",
+  "diagnostic_maximum_steps": 2000000,
+  "diagnostic_maximum_physical_time_s": 4.0,
+  "wall_timeout_s": 5400,
+  "stages": [
+    "before_collision",
+    "after_collision_before_stream",
+    "after_stream_before_boundaries",
+    "completed_after_boundaries"
+  ],
+  "stage_explanation": "Pinned SuperLattice::collideAndStream is exactly collide(); stream(). During trace windows only, call those same methods separately with read-only sampling and synchronization between them. Pre-collision records at step k have populations from completed step k-1 and the previous collision record. After-collision records hold new collision inputs/OMEGA and collided populations before streaming. Completed records follow stream and all FD/Bouzidi boundary reconstruction. No population, OMEGA or solver update is changed.",
+  "stress_convention": "PiNeq is the actual OpenLB non-equilibrium kinetic second moment (xx,xy,yy) in lattice units from lbm<D2Q9>::computeStress; its norm uses computePiNeqNormSqr. Scaled_Pa columns multiply by rho_ref*(dx/dt)^2; these are raw kinetic stress moments, not reconstructed physical wall WSS. f0..f8 are OpenLB's stored shifted D2Q9 populations, not physical unshifted distributions. The pre-boundary wall_apply_count is -1 (not sampled); it is never used for validity checks.",
+  "two_step_pattern_criteria": {
+    "minimum_consecutive_samples": 64,
+    "local_mu_lag1_relative_amplitude_min": 1e-07,
+    "local_mu_lag2_relative_max": 1e-07,
+    "maximum_lag2_over_lag1": 0.01,
+    "minimum_alternating_successive_increment_fraction": 0.95,
+    "interpretation": "Diagnostic pattern criteria, not relaxed acceptance tolerances. Relative amplitudes divide by maximum absolute viscosity in the same window and cell. A meaningful adjacent difference must exceed the existing 1e-7 viscosity-change threshold, and same-parity differences must be below it, with lag2/lag1 <=0.01. Report all fields even when small near-zero stresses fail this diagnostic classification. Finite numerical noise or exact inequality alone never proves a cycle. No steady PASS is issued."
+  },
+  "unchanged_acceptance": {
+    "velocity_relative_L2": 1e-08,
+    "WSS_relative_L2": 1e-06,
+    "pressure_drop_relative_change": 1e-07,
+    "viscosity_relative_L2": 1e-07,
+    "single_step_viscosity_relative_L2": 1e-07,
+    "poststream_law_residual_over_mu0": 1e-06,
+    "same_collision_law_max_abs_Pa_s": 1e-10,
+    "required_consecutive_checks": 5,
+    "maximum_Mach": 0.05,
+    "maximum_density_span": 0.01
+  },
+  "outputs": "Compact traces and FD inputs; original .1 s convergence history; wall/pressure/flux tables only at 2 and 4 s; one losslessly compressed final physical field; plain CSV comparisons and authoritative result.json. No Newtonian, N200 or dataset execution.",
+  "baseline_run": "results/cy_feedback_run_20261130T083831_204218Z",
+  "numerical_setting_changes": [
+    {
+      "setting": "physical dt",
+      "baseline": 4e-06,
+      "new": 2e-06,
+      "unit": "s",
+      "reason": "Controlled temporal-discretization sensitivity of captured spatial/FD feedback; not an established correction."
+    },
+    {
+      "setting": "DT_N2",
+      "baseline": 0.04,
+      "new": 0.02,
+      "unit": "s",
+      "reason": "Same N100 and dx; halve all lattice viscosities and velocities; double lambda_lattice."
+    },
+    {
+      "setting": "ramp_steps",
+      "baseline": 32768,
+      "new": 65536,
+      "reason": "Preserve physical startup duration .131072 s."
+    },
+    {
+      "setting": "monitor_steps",
+      "baseline": 25000,
+      "new": 50000,
+      "reason": "Preserve physical .1 s monitor interval."
+    },
+    {
+      "setting": "diagnostic sampling",
+      "baseline": "64 consecutive steps starting at 2 and 4 s",
+      "new": "64 consecutive steps ending at exactly 2 and 4 s",
+      "reason": "Both parities sampled; stop exactly at 4 s rather than overrun. Endpoint physical-state comparisons are time-matched; oscillation windows have explicitly different durations and orientation."
+    }
+  ],
+  "correction_disposition": "One numerical setting under test: half physical timestep. No collision, boundary, geometry, rheology, precision or acceptance-law change.",
+  "native_observer": "Read-only PostStream priority -3 at 19 selected cells, before wall audit -2, Bouzidi -1 and FD 0. Actual FD arguments are copied immediately before its existing OMEGA/population reconstruction. Observation fields only; installed collision and boundary equations unchanged.",
+  "points_count": 19,
+  "references": [
+    {
+      "url": "https://openlb.gitlab.io/release/api/d5/d59/nonNewtonianBGKdynamics_8h_source.html",
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/dynamics/nonNewtonianBGKdynamics.h",
+      "lines": "104-146",
+      "finding": "Installed OmegaFromCell computes shear from old local OMEGA and PiNeq, evaluates the CY law, then uses new OMEGA in BGK. The local source matches the documented update."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/utilities/finiteDifference2D.h",
+      "lines": "90-151",
+      "finding": "Native normal derivative uses the boundary point and two inward neighbours."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/utilities/finiteDifference.h",
+      "lines": "39-45",
+      "finding": "boundaryGradient = (-3*u0+4*u1-u2)/2."
+    },
+    {
+      "local_file": "/home/exouser/project/validation/gpu_compatibility_check/alternative_openlb/source/src/boundary/boundaryPostProcessors2D.hh",
+      "lines": "40-73",
+      "finding": "Native straight FD boundary reconstructs non-equilibrium stress from velocity gradients and local OMEGA, consistent with the port."
+    }
+  ],
+  "full_field_baseline": "results/grid_domain_run_20261130T060015_922670Z/base/CY/N100",
+  "comparison_limitations": [
+    "Matched-time baseline data at 2/4 s: pressure drop, convergence metrics, selected-cell velocity/viscosity/shear and oscillation traces.",
+    "Baseline full velocity, wall-stress and flux tables exist only at 15 s. Their comparisons with half-dt 4 s are explicitly marked unmatched-time; no 2/4 s full baseline is fabricated."
+  ],
+  "ramp_steps": 65536,
+  "ramp_time_s": 0.131072,
+  "monitor_steps": 50000,
+  "monitor_interval_s": 0.1,
+  "primary_comparison_times_s": [
+    2.0,
+    4.0
+  ],
+  "raw_final_field_time_s": 4.0,
+  "baseline_full_field_time_s": 15.0,
+  "acceptance": {
+    "mass_imbalance": 0.001,
+    "inlet_q_relative_error": 0.001
+  },
+  "downstream_region_over_H": [
+    9.0,
+    14.0
+  ],
+  "wss_profile_region_over_H": [
+    6.0,
+    14.0
+  ]
+}

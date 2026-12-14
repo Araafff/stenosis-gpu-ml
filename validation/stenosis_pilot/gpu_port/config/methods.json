@@ -1,0 +1,27 @@
+{
+  "purpose": "Isolated CUDA boundary-port preparation; do not confuse a short passing test with complete stenosis pilot verification.",
+  "originals": "All original CPU sources, installation, configurations, inlet files, builds and results preserved; only gpu_port is written.",
+  "source_pin": "Official alternative release.git commit4b911c38b0f94b52eaed8639900aefa38910b687, source version1.9.0 post-release revision; FEATURE_GPU_CYCLIC_BRANCHING, double, sm80. Source inspected locally, not upgraded.",
+  "port": "Local FD straight/corner reconstruction keeps original gradient/CY/stress equations; static DYNAMICS::MomentaF and EquilibriumF replace host getDynamics().computeEquilibrium; apply/reconstruct any_platform. Original corner priority0 retained.",
+  "collision": "Original pilot RecordedCY remains delegated to actual installed OmegaFromCell<BGK,CarreauYasuda>. Only isolated field-tag declarations SCALAR_FIELD -> FIELD_BASE<1>, the actual scalar API in the pinned alternative revision. No physics arithmetic changed.",
+  "curved_wall": "Unmodified installed BouzidiPostProcessor already any_platform. Original raised-cosine Shape and60-bisection distance function copied byte-for-byte; bmax=.0006m, throatH=.0018m atx=.024m for40% case.",
+  "Bouzidi_checks": "Host analytical fractions compared with configured and actual GPU-resident fractions; reject bulk fallback. Read-only audit operators surround original rule (-2capture,-1Bouzidi,0endFD,+1check). Not a velocity=0 assertion at off-wall fluid nodes.",
+  "initialization": "Rest equilibrium, original outlet density and zero inlet momenta. Identical native PreCollide operator sets prescribed inlet velocity to alpha(step)*immutable original inlet target on legacy CPU, ported CPU and GPU. Only uniform scalar parameter storage uploads each step; no host population transfers. Pinned FixedVelocityMomentumGeneric::VELOCITY and DefineSeparately inspected.",
+  "units": {
+    "dx": "H/50",
+    "dt": "0.04/50^2=1.6e-5s",
+    "nu_lattice": "(mu_dynamic/rho_reference)*dt/dx^2",
+    "lambda_lattice": "lambda/dt",
+    "gamma_physical": "gamma_lattice/dt",
+    "omega": "1/(.5+3*nu_lattice)",
+    "pressure_Pa": "(rho_lat-1)*rho_reference*(dx/dt)^2/3"
+  },
+  "commands": {
+    "build": "bash scripts/build.sh > build/compilation.log 2>&1",
+    "record": "PYTHONDONTWRITEBYTECODE=1 python scripts/record_preparation.py",
+    "run": "bash /home/exouser/project/validation/stenosis_pilot/gpu_port/run_gpu_boundary_test.sh"
+  },
+  "test_order": "straightNewtonian, straightCY, stenosis40Newtonian, stenosis40CY; each original callbackCPU then portCPU then portGPU; stop on failure.",
+  "startup": "8192-step C2 quintic ramp followed by4096 full-target steps; dt1.6e-5s unchanged, total .196608s. Snapshots compared at8192,10240,12288. Startup changes record explains evidence; successful ramp is not assumed before execution.",
+  "change_record": "startup_changes.json"
+}

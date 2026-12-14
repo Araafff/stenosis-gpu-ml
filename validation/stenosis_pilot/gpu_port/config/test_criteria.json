@@ -1,0 +1,102 @@
+{
+  "N": 50,
+  "steps": 12288,
+  "dt_s": 1.6e-05,
+  "physical_duration_s": 0.196608,
+  "per_case_timeout_s": 180,
+  "maximum_cases": 12,
+  "maximum_GPU_block_allocation_MiB": 512,
+  "agreement": {
+    "velocity_scaled_L2": 1e-06,
+    "velocity_scale_m_s": 0.01,
+    "shear_scale_s_1": 20.0,
+    "pressure_scale_Pa": 1.0,
+    "relative": {
+      "ux_m_s": 1e-06,
+      "uy_m_s": 1e-06,
+      "rho_lattice": 1e-06,
+      "gamma_poststream_s_1": 1e-06,
+      "mu_after_boundary_Pa_s": 1e-06,
+      "omega_after_boundary": 1e-06,
+      "gamma_collision_s_1": 1e-06,
+      "mu_collision_Pa_s": 1e-06,
+      "omega_collision": 1e-06,
+      "pressure_Pa": 1e-06
+    },
+    "absolute_floor": {
+      "ux_m_s": 1e-11,
+      "uy_m_s": 1e-11,
+      "rho_lattice": 1e-12,
+      "gamma_poststream_s_1": 1e-09,
+      "mu_after_boundary_Pa_s": 1e-12,
+      "omega_after_boundary": 1e-11,
+      "gamma_collision_s_1": 1e-09,
+      "mu_collision_Pa_s": 1e-12,
+      "omega_collision": 1e-11,
+      "pressure_Pa": 1e-07
+    },
+    "definition": "For each field: abs(A-B) <= atol + rtol*max(abs(A), physical_scale). A is original callback CPU or ported CPU as appropriate. Velocity L2 denominator=max(norm(A),.01*sqrt(fluid_cell_count)). No bitwise-identity test.",
+    "scales": "Velocity .01m/s; shear6Umean/H=20s^-1; rho_lat1; omega1; pressure1Pa; dynamic viscosity scale is full-law mu0 (.0035Newtonian,.16CY).",
+    "justification": "Predeclared relative scale1e-6 is far below the project flow-accuracy scales (velocity1%,WSS3%) while accommodating previously accepted small viscosity/OMEGA arithmetic differences near low shear. These thresholds are for this boundary-port comparison only; original verification tolerances/results are never edited."
+  },
+  "same_phase_law_atol_Pa_s": 1e-12,
+  "same_phase_law_rtol": 1e-09,
+  "minimum_excited_stenosis_velocity_m_s": 1e-07,
+  "boundary_enforcement": {
+    "inlet_velocity_atol_m_s": 1e-10,
+    "outlet_raw_lattice_density_atol": 1e-12,
+    "completed_raw_momenta_consistency_atol": 1e-10,
+    "Bouzidi_fraction_atol": 1e-09,
+    "wall_population_residual": "error/(1e-12+1e-10*max(abs(actual),abs(expected))) <=1; expected is calculated before original Bouzidi(-1), checked after endpointFD(0) on bulk-fluid wall-link cells only.",
+    "execution_counters": "Each ported endpoint and each audited bulk wall cell must increment once per actual timestep, relative to counters sampled after initialization. Legacy endpoint counts are not required because its callbacks are unmodified."
+  },
+  "validity": {
+    "frequency": "Every completed timestep, including initialization",
+    "Mach_strict_max": 0.05,
+    "lattice_density_span_strict_max": 0.01,
+    "viscosity_range": "Unchanged full physical-law range, only1e-12Pa s floating-point allowance; no clipping.",
+    "omega_open_interval": [
+      0,
+      2
+    ],
+    "all_populations_and_active_physical_fields_finite": true,
+    "failure_reason_bits": {
+      "1": "nonfinite population or wall fraction",
+      "2": "invalid density",
+      "4": "invalid velocity",
+      "8": "invalid relaxation",
+      "16": "invalid viscosity",
+      "32": "invalid shear",
+      "64": "raw/momenta mismatch",
+      "128": "Mach limit",
+      "256": "wall rule/counter",
+      "512": "endpoint counter",
+      "1024": "inlet enforcement",
+      "2048": "outlet density",
+      "4096": "density span"
+    }
+  },
+  "limitations": [
+    "Short transient boundary-port tests, not steady/full-pilot validation.",
+    "CPU original-callback comparison uses the same pinned alternative OpenLB and same scalar tag migration; the existing installed-1.9CPU solver is not rebuilt or rerun.",
+    "The original Newtonian case is the exact constant-mu limit of installed CY collision; this is preserved.",
+    "Geometry and link intersections are host setup, then resident GPU boundary/collision kernels execute. Host diagnostics are not counted as GPU acceleration.",
+    "No steady mass balance or WSS/reference-accuracy assertion during startup; these remain separate verification tasks.",
+    "External-corner callback is ported/compiled with original priority0 but current end materials contain only flat inlet/outlet cells.",
+    "Audit geometry/rules apply to bulk fluid-wall links; original FD/Bouzidi junction treatment at end planes is preserved and checked via inlet/outlet and matched-field tests."
+  ],
+  "inlet_startup": {
+    "law": "quintic C2 alpha(s)=10s^3-15s^4+6s^5, s=min(step/8192,1)",
+    "ramp_steps": 8192,
+    "ramp_duration_s": 0.131072,
+    "full_target_steps": 4096,
+    "full_target_duration_s": 0.065536,
+    "full_target_checkpoints": [
+      8192,
+      10240,
+      12288
+    ],
+    "comparison_window": "Only completed states at full target; every completed ramp/hold step must pass original validity checks.",
+    "changes_record": "startup_changes.json"
+  }
+}

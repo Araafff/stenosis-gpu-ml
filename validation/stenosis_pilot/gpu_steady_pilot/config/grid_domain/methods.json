@@ -1,0 +1,24 @@
+{
+  "scope": "GPU grid/domain sensitivity only; reuse accepted N50 without execution; no CPU flow or dataset generation.",
+  "accepted_N50": "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/results/run_20261130T043208_474000Z",
+  "source": "Tested steady pilot/CUDA boundaries, unchanged pinned non-VMM OpenLB4b911c38b0f94b52eaed8639900aefa38910b687.",
+  "build_isolation": "src/grid_domain and config/grid_domain cloned; new N100/N200 executables in build/grid_domain. Existing N50 source/configuration/build/launcher and results unchanged.",
+  "flow_and_rheology": "Exact existing40% raised-cosine stenosis, H=.003m, rho1060, inletq3e-5m2/s, outletgauge0Pa, stationary walls, rest initialization, no body force. Newtonian.0035Pa s; CY mu0.16,muinf.0035,lambda8.2,a.64,n.2128; double precision.",
+  "discretization": "dx=H/N,dt=.04/N^2. nu_lattice=(mu/rho)*dt/dx^2 andtau range are invariant. lambda_lattice=lambda/dt, gamma_lattice=gamma_physical*dt.",
+  "startup": "Same physical C2 quintic ramp duration.131072s; step counts8192(N50 reused),32768(N100),131072(N200). dt4e-6(N100),1e-6(N200).",
+  "convergence": "Unchanged seven convergence conditions and5 consecutive0.1s checks after startup; maximum15physical seconds including startup is not convergence. Every completed state checked for finite populations/fields and unchanged Mach<.05,densityspan<.01,viscosity/OMEGA/boundary limits.",
+  "comparison": "Pressure5H-14H; WSSsame signed normal/tangential reconstruction; common physicalwall samples.5H-19.5H. E=100*downstream[9H,14H]both-wall arc-mean abs(abs(CYtau)-abs(Newt_tau)) /upstream[4H,5H]Newt arc-mean abs(tau).",
+  "grid_gate": "N100vsN200: measured pressure-drop relative change<2%, signedWSS arc-weighted relativeL2[6H,14H]<5%, E change<1percentage point. N50 trends retained; no asymptotic-order claim.",
+  "domain_gate": "Only after grid gate passes: matched N200 extended-domain pair, inlet-4H,outlet28H. Stenosis centred8H and all measurementregions stay in WORLD coordinates. Each model pressure-drop anddownstream meanWSS change<2% versus base.",
+  "operational_bounds": "Wall timeouts4hours(N100),24hours(N200 base),38.4hours(extended N200). These are hard bounds, not runtime predictions; physical cap remains15s. Original N50 wall timeout is not edited.",
+  "GPU_memory_bound": "Isolated fine-grid OpenLB block allocation cap2048MiB versus N50guard512MiB; only an allocation guard, no physics change. ExtendedN200 has25.2times as many lattice sites as N50. Device auxiliary buffer allocations remain checked for failure.",
+  "reuse": "N50 required immutable accepted files. New completed/converged cases recorded in explicit build/grid_domain/completed_cases.json with solver-source/build/config signature and raw hashes before postprocessing. Later launcher calls reuse exact matching completed cases. No scanning of unrelated runs.",
+  "output": "Unique results/grid_domain_run_TIMESTAMP contains configurations, status, per-case raw fields/history/wall/pressure/flux, plain CSV and single-sheetExcel comparisons, and grid/domain target statuses. figures/grid_domain_run_TIMESTAMP contains300dpi PNG only. No per-stepfield dumps.",
+  "failures": "Nonconvergence, invalid solver state, saved-data acceptance failures, sensitivity failures and Python pipeline errors have distinct statuses. Stop sequentially; never clip viscosity, suppress invalid fields, loosen limits or automatically add resolutions/domains.",
+  "reproduce": [
+    "bash scripts/build_grid_domain.sh > logs/grid_domain/compilation.log 2>&1",
+    "conda run -n farzana env PYTHONDONTWRITEBYTECODE=1 python scripts/grid_domain/prepare.py",
+    "bash run_grid_domain_check.sh"
+  ],
+  "prepare_only": "bash run_grid_domain_check.sh --check-only"
+}

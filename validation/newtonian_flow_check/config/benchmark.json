@@ -1,0 +1,22 @@
+{
+  "L_m": 0.030,
+  "H_m": 0.003,
+  "density_kg_per_m3": 1060.0,
+  "dynamic_viscosity_Pa_s": 0.0035,
+  "inlet_gauge_pressure_Pa": 1.4,
+  "outlet_gauge_pressure_Pa": 0.0,
+  "resolutions": [50, 100, 200],
+  "dt_times_resolution_s": 0.005,
+  "monitor_interval_s": 0.1,
+  "maximum_time_s": 20.0,
+  "relative_velocity_change_tolerance": 1e-8,
+  "consecutive_checks": 5,
+  "omp_threads": 8,
+  "developed_region_fraction": [0.2, 0.8],
+  "finest_grid_targets": {
+    "relative_L2_velocity_error": 0.01,
+    "relative_interior_pressure_gradient_error": 0.01,
+    "relative_wall_shear_error": 0.03,
+    "relative_mass_imbalance": 0.001
+  }
+}

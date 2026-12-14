@@ -1,0 +1,41 @@
+{
+  "source_run": "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/results/run_20261130T041919_326822Z",
+  "models": {
+    "Newtonian": {
+      "source_directory": "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/results/run_20261130T041919_326822Z/Newtonian",
+      "source_files_sha256": {
+        "raw_field.csv": "9c25b5d029c8b0a9e46b276f503101d3076aa1195d6cf42cdbca5624e3420986",
+        "wall_data.csv": "6884c0312bda7c85e2ad85c96265b5581b3914be94a1658017003e6fe979ef54",
+        "pressure_data.csv": "a0d1367fe8b01ea881ab568cbfa144491d6374c0fb279141a09c358e3a3c59aa",
+        "mass_flow.csv": "539693643a789d98ded601def271596ae225993a5b5e0b74280413673b02e1f7",
+        "convergence_history.csv": "88d7a3741ffae0f8ca608e143f469eac52c04847e02f2a912f3fda42275c7095",
+        "run_configuration.json": "e179d917f1fa3a9e1995ede22e69249b37c39a53f655f7ccb3fcd2f5011d6aa9",
+        "run_status.json": "814f67a95105614ab0ca4d6d3993a98af4966bb061012a10bf938a0b4ced4b2d",
+        "execution.log": "a9e91490503b722b91b1d448a55c2c985196f6efd43b36987fc0d20a8eb566e6",
+        "command.json": "a57cc0fdb00ea70a8f8e2780ba67188fc75329c154a18ea1abec40f901d7ea41",
+        "geometry.csv": "9814d9691379e9278a6e0e439445d874892881108ba77857a0b68c2bd19ddbcb",
+        "wall_link_audit.csv": "7f72dcdffcd1532b7bd50470ed2b3c6aa3f635c7dd88df6daab74ad07fc39db9"
+      },
+      "solver_source_build_config_sha256": {
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/geometry_and_wss.h": "f5baa59230c4d3ab685d0ea48d62d161c417dac9cdd7810838e856b0d5c5f0a3",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/steady_case.cpp": "91136193f37e4f8cfe32caec5865406bd40a5ecad5500867880081ae3b8e8e9a",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/field_capture.h": "51084f88991b542e363f69b2242e7f7c19c94cc558313b02f489b5b9480f749b",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/cuda_end_boundaries.h": "81799f21b48c34e8fcdc912256ebec0674c0f2220dbfd8e4f27db8f13ea03c21",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/pilot_dynamics.h": "4e29b3ebee47258611e09824b628969c2905ca4c86168b51f529509a9906cc12",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/audit_fields.h": "f554f86643108108fc3b58511b5bc3c31f1a525e55fb215ad1ec29fb63cd3f17",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/src/startup_ramp.h": "e4ef18d56add35fef546b039d97dc1cd64f978412d8988a3956c0eda50d13786",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/original_pilot.json": "074f6b811f7393cbf9b3efeb462fc7e7d21a6b957d29dac29304bfe8f7fafc18",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/pilot_config.h": "f32fa7e1e9410262fa96a74427e3428c9054b5c985881d18af91515f9f57b4c8",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/pilot.json": "925bf0a7599c4484ed1ad899ff270ec020291511277db5a42dfcd31d495e0132",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/methods.json": "6b2af142b3707061d9ab1920b7643e646e0621d2d17c33182466c32c5b344680",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/openlb_pin.json": "00b2c08be67d99b76d8414194c478d0a9a0c87d08b29e07415017fc9a397df61",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/inlets/Newtonian_N50.dat": "a7796e1283e30e5dacf191ac25336afb97e2719e851561be3157b8e211e3b452",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/inlets/Newtonian_N50.json": "d32de195c2116e7ec9a92f1ecd7144fdd837b95f922e93c93b6790e5f6259211",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/inlets/CY_N50.json": "b8584154cd750aba804ab05d4809b8f61e6a958a2e7b493f2c19100b7cc53b0e",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/config/inlets/CY_N50.dat": "4a598ead50b6f333d8ebdd515ba51cac990ae64f47fa6c177e634af7a908f12a",
+        "/home/exouser/project/validation/stenosis_pilot/gpu_steady_pilot/build/steady_gpu": "dfa65d67892ffce2dfb9ff329a473e46c6bbed6edc2099a82c48dcf1f01f4b30"
+      }
+    }
+  },
+  "policy": "Reuse only completed converged exit-zero GPU fields with exact saved solver source/build/configuration and unchanged raw-file hashes; revalidate and postprocess copies in a new run folder. Historical pipeline failure remains untouched."
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "case_001",
+  "session_name": "dataset_case001_trial",
+  "console_log": "/home/exouser/project/dataset/logs/case_001_20261201T041510_374841646Z.console.log",
+  "submitted_UTC": "2026-12-01T04:15:11.869866+00:00",
+  "preparation_sha256": "f068179a12b5298b870c0e1372251fe4fd42d8045af456e4ed91cedb1526f5f6",
+  "models": [
+    "newtonian",
+    "carreau_yasuda"
+  ],
+  "other_cases_authorized": false,
+  "monitoring_requested": false
+}

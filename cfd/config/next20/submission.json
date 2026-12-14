@@ -1,0 +1,30 @@
+{
+  "session_name": "dataset_next20_013_032",
+  "master_log": "/home/exouser/project/dataset/logs/next20_013_032_20261202T064906_622558504Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/next20/next20_013_032_20261202T064906_622558504Z.status.json",
+  "authorized_cases": [
+    "case_013",
+    "case_014",
+    "case_015",
+    "case_016",
+    "case_017",
+    "case_018",
+    "case_019",
+    "case_020",
+    "case_021",
+    "case_022",
+    "case_023",
+    "case_024",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_028",
+    "case_029",
+    "case_030",
+    "case_031",
+    "case_032"
+  ],
+  "submitted_UTC": "2026-12-02T06:49:08.134237+00:00",
+  "preparation_sha256": "8c1a35cd2c8e1a06b795bfe674990977c951373d6aec39ea182d614215189a25",
+  "monitoring_requested": false
+}

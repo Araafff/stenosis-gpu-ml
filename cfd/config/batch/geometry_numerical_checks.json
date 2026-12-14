@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "case_id": "case_002",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.002886751345948128
+    },
+    {
+      "case_id": "case_003",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.014433756729740644
+    },
+    {
+      "case_id": "case_004",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.028867513459481287
+    },
+    {
+      "case_id": "case_005",
+      "dt_s": 1e-06,
+      "ramp_steps": 131072,
+      "estimated_Mach": 0.028867513459481287
+    },
+    {
+      "case_id": "case_006",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.002886751345948128
+    },
+    {
+      "case_id": "case_007",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.014433756729740644
+    },
+    {
+      "case_id": "case_008",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.028867513459481287
+    },
+    {
+      "case_id": "case_009",
+      "dt_s": 1e-06,
+      "ramp_steps": 131072,
+      "estimated_Mach": 0.028867513459481287
+    },
+    {
+      "case_id": "case_010",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.002886751345948128
+    },
+    {
+      "case_id": "case_011",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.014433756729740644
+    },
+    {
+      "case_id": "case_012",
+      "dt_s": 2e-06,
+      "ramp_steps": 65536,
+      "estimated_Mach": 0.028867513459481287
+    }
+  ],
+  "geometry_checks": {
+    "geometry_001": {
+      "stencils": [
+        {
+          "N": 100,
+          "wall_samples_checked": 1522,
+          "minimum_fluid_points": 15,
+          "maximum_design_matrix_condition_number": 11.033312878255455,
+          "status": "PASS"
+        }
+      ],
+      "rotated_max_abs_WSS_Pa": 6.938893903907228e-17
+    },
+    "geometry_002": {
+      "stencils": [
+        {
+          "N": 100,
+          "wall_samples_checked": 1522,
+          "minimum_fluid_points": 15,
+          "maximum_design_matrix_condition_number": 11.36569552221558,
+          "status": "PASS"
+        }
+      ],
+      "rotated_max_abs_WSS_Pa": 6.938893903907228e-17
+    },
+    "geometry_003": {
+      "stencils": [
+        {
+          "N": 100,
+          "wall_samples_checked": 1522,
+          "minimum_fluid_points": 15,
+          "maximum_design_matrix_condition_number": 11.486195582893666,
+          "status": "PASS"
+        }
+      ],
+      "rotated_max_abs_WSS_Pa": 6.938893903907228e-17
+    }
+  },
+  "CFD_executed": false
+}

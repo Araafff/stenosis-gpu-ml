@@ -1,0 +1,48 @@
+{
+  "saved_data_only": true,
+  "decision": "PLATEAU; controlled timestep halving rather than duration extension",
+  "baseline_dt_s": 2e-06,
+  "test_dt_s": 1e-06,
+  "adjacent_viscosity_statistics": {
+    "5_to_10_s": {
+      "points": 51,
+      "mean": 1.515170071659433e-07,
+      "min": 1.514143349085848e-07,
+      "max": 1.5159880069472594e-07
+    },
+    "10_to_15_s": {
+      "points": 51,
+      "mean": 1.5151910468669017e-07,
+      "min": 1.5142677681241082e-07,
+      "max": 1.5158501762915513e-07
+    },
+    "14_to_15_s": {
+      "points": 11,
+      "mean": 1.5149230596829814e-07,
+      "min": 1.5143793129337618e-07,
+      "max": 1.5158116945456096e-07
+    }
+  },
+  "baseline_final_time_s": 15.0,
+  "baseline_final_adjacent_relative_L2": 1.5147722193256152e-07,
+  "baseline_final_viscosity_RMS_Pa_s": 0.017285215673087544,
+  "baseline_final_adjacent_global_RMS_change_Pa_s": 2.6183164506644728e-09,
+  "final_closure_hotspot": {
+    "x_m": 0.05997,
+    "y_m": 0.0015,
+    "material": 1,
+    "abs_residual_Pa_s": 1.866472296163657e-08
+  },
+  "baseline_final_WSS_relative_change_over_0p1s": 7.323186441875871e-13,
+  "baseline_final_WSS_weighted_RMS_Pa": 0.4573131194197771,
+  "baseline_final_WSS_weighted_RMS_change_over_0p1s_Pa": 3.3489892358268726e-13,
+  "limitations": "Only a single final baseline field and 0.1 s scalar history exist. Actual local adjacent-step maximum and local WSS temporal variation cannot be recovered. Closure hotspot is a different metric. No consecutive baseline trace: a two-step cycle is unproven.",
+  "restart": "No saved population checkpoint in case_003; macroscopic field is not a compatible dt-changed restart.",
+  "same_physics": true,
+  "same_double_precision": true,
+  "same_acceptance_limits": true,
+  "ramp_duration_s": 0.131072,
+  "minimum_diagnostic_time_s": 5,
+  "maximum_physical_time_s": 15,
+  "wall_timeout_s": null
+}

@@ -1,0 +1,234 @@
+{
+  "cases": [
+    {
+      "case_id": "case_051",
+      "dt_s": 1e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 1e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 2. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.5,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5110062893081762,
+        "CY_tau_max": 1.0031446540880502,
+        "Newtonian_tau": 0.5110062893081762,
+        "lambda_lattice": 8200000.0,
+        "nu_min_lattice": 0.0036687631027253666,
+        "nu_max_lattice": 0.16771488469601678,
+        "pressure_scale_Pa_per_rho_lattice": 318000.00000000006
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_052",
+      "dt_s": 5e-07,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 5e-07,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 4. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 1.0,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5055031446540881,
+        "CY_tau_max": 0.7515723270440251,
+        "Newtonian_tau": 0.5055031446540881,
+        "lambda_lattice": 16400000.0,
+        "nu_min_lattice": 0.0018343815513626833,
+        "nu_max_lattice": 0.08385744234800839,
+        "pressure_scale_Pa_per_rho_lattice": 1272000.0000000002
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_053",
+      "dt_s": 2e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 2e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 1. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.049999999999999996,
+        "estimated_Mach": 0.005773502691896256,
+        "tau_min": 0.5220125786163522,
+        "CY_tau_max": 1.5062893081761006,
+        "Newtonian_tau": 0.5220125786163522,
+        "lambda_lattice": 4100000.0,
+        "nu_min_lattice": 0.007337526205450733,
+        "nu_max_lattice": 0.33542976939203356,
+        "pressure_scale_Pa_per_rho_lattice": 79500.00000000001
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_054",
+      "dt_s": 2e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 2e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 1. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.25,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5220125786163522,
+        "CY_tau_max": 1.5062893081761006,
+        "Newtonian_tau": 0.5220125786163522,
+        "lambda_lattice": 4100000.0,
+        "nu_min_lattice": 0.007337526205450733,
+        "nu_max_lattice": 0.33542976939203356,
+        "pressure_scale_Pa_per_rho_lattice": 79500.00000000001
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_055",
+      "dt_s": 1e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 1e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 2. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.5,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5110062893081762,
+        "CY_tau_max": 1.0031446540880502,
+        "Newtonian_tau": 0.5110062893081762,
+        "lambda_lattice": 8200000.0,
+        "nu_min_lattice": 0.0036687631027253666,
+        "nu_max_lattice": 0.16771488469601678,
+        "pressure_scale_Pa_per_rho_lattice": 318000.00000000006
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_056",
+      "dt_s": 5e-07,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 5e-07,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 4. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 1.0,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5055031446540881,
+        "CY_tau_max": 0.7515723270440251,
+        "Newtonian_tau": 0.5055031446540881,
+        "lambda_lattice": 16400000.0,
+        "nu_min_lattice": 0.0018343815513626833,
+        "nu_max_lattice": 0.08385744234800839,
+        "pressure_scale_Pa_per_rho_lattice": 1272000.0000000002
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_057",
+      "dt_s": 2e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 2e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 1. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.049999999999999996,
+        "estimated_Mach": 0.005773502691896256,
+        "tau_min": 0.5220125786163522,
+        "CY_tau_max": 1.5062893081761006,
+        "Newtonian_tau": 0.5220125786163522,
+        "lambda_lattice": 4100000.0,
+        "nu_min_lattice": 0.007337526205450733,
+        "nu_max_lattice": 0.33542976939203356,
+        "pressure_scale_Pa_per_rho_lattice": 79500.00000000001
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_058",
+      "dt_s": 2e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 2e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 1. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.25,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5220125786163522,
+        "CY_tau_max": 1.5062893081761006,
+        "Newtonian_tau": 0.5220125786163522,
+        "lambda_lattice": 4100000.0,
+        "nu_min_lattice": 0.007337526205450733,
+        "nu_max_lattice": 0.33542976939203356,
+        "pressure_scale_Pa_per_rho_lattice": 79500.00000000001
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_059",
+      "dt_s": 1e-06,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 1e-06,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 2. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 0.5,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5110062893081762,
+        "CY_tau_max": 1.0031446540880502,
+        "Newtonian_tau": 0.5110062893081762,
+        "lambda_lattice": 8200000.0,
+        "nu_min_lattice": 0.0036687631027253666,
+        "nu_max_lattice": 0.16771488469601678,
+        "pressure_scale_Pa_per_rho_lattice": 318000.00000000006
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    },
+    {
+      "case_id": "case_060",
+      "dt_s": 5e-07,
+      "ramp_time_s": 0.131072,
+      "numerical_settings": {
+        "dt_s": 5e-07,
+        "dx_m": 3e-05,
+        "reason": "Existing production Mach-based power-of-two rule evaluated with actual S/U; scale 4. All physical conditions and startup duration preserved.",
+        "conservative_peak_velocity_m_s": 1.0,
+        "estimated_Mach": 0.028867513459481287,
+        "tau_min": 0.5055031446540881,
+        "CY_tau_max": 0.7515723270440251,
+        "Newtonian_tau": 0.5055031446540881,
+        "lambda_lattice": 16400000.0,
+        "nu_min_lattice": 0.0018343815513626833,
+        "nu_max_lattice": 0.08385744234800839,
+        "pressure_scale_Pa_per_rho_lattice": 1272000.0000000002
+      },
+      "status": "PASS_OFFLINE_INPUT_CHECKS"
+    }
+  ],
+  "geometry_stencils": {
+    "geometry_013": [
+      {
+        "N": 100,
+        "wall_samples_checked": 1522,
+        "minimum_fluid_points": 15,
+        "maximum_design_matrix_condition_number": 11.09279093453161,
+        "status": "PASS"
+      }
+    ],
+    "geometry_014": [
+      {
+        "N": 100,
+        "wall_samples_checked": 1522,
+        "minimum_fluid_points": 15,
+        "maximum_design_matrix_condition_number": 11.124091429238893,
+        "status": "PASS"
+      }
+    ],
+    "geometry_015": [
+      {
+        "N": 100,
+        "wall_samples_checked": 1522,
+        "minimum_fluid_points": 15,
+        "maximum_design_matrix_condition_number": 11.186479653092048,
+        "status": "PASS"
+      }
+    ]
+  },
+  "no_simulations_run": true
+}

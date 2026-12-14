@@ -1,0 +1,20 @@
+{
+  "session_name": "dataset_final10_051_060",
+  "master_log": "/home/exouser/project/dataset/logs/final10_051_060_20261204T183948_296691064Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/final10/final10_051_060_20261204T183948_296691064Z.status.json",
+  "authorized_cases": [
+    "case_051",
+    "case_052",
+    "case_053",
+    "case_054",
+    "case_055",
+    "case_056",
+    "case_057",
+    "case_058",
+    "case_059",
+    "case_060"
+  ],
+  "submitted_UTC": "2026-12-04T18:39:49.723725+00:00",
+  "preparation_sha256": "610208ef83f3c889727dd8931fcacdcb9caa508267e1b6271d4b0ee2dd4d3a9e",
+  "monitoring_requested": false
+}

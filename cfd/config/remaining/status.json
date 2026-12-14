@@ -1,0 +1,88 @@
+{
+  "status": "COMPLETED",
+  "excluded_pending_cases": [
+    "case_003"
+  ],
+  "preserved_accepted_cases": [
+    "case_001",
+    "case_002"
+  ],
+  "authorized_cases": [
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012"
+  ],
+  "completed_cases": [
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012"
+  ],
+  "cases": {
+    "case_004": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1793.7024094139924,
+      "E_percent": 17.539163352266154
+    },
+    "case_005": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 3266.294925637005,
+      "E_percent": 10.194570772049532
+    },
+    "case_006": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1769.2247664239985,
+      "E_percent": 99.03778062834925
+    },
+    "case_007": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 2090.2655501739937,
+      "E_percent": 29.83537993794638
+    },
+    "case_008": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1774.4415629819996,
+      "E_percent": 17.5590096783669
+    },
+    "case_009": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 3014.243204251994,
+      "E_percent": 10.185192310536792
+    },
+    "case_010": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1742.0928789509926,
+      "E_percent": 98.85126559741238
+    },
+    "case_011": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1773.137882392999,
+      "E_percent": 29.837842243588632
+    },
+    "case_012": {
+      "status": "PASS_BATCH_PAIR",
+      "case_wall_s": 1770.7082023810071,
+      "E_percent": 17.559884344136233
+    }
+  },
+  "current_case": null,
+  "current_model": null,
+  "master_log": "/home/exouser/project/dataset/logs/remaining_004_012_20261201T225520_651183173Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/remaining/remaining_004_012_20261201T225520_651183173Z.status.json",
+  "pipeline_exit_code": 0,
+  "solver_exit_code": 0,
+  "reason": "All 9 requested pairs accepted or verified/reused.",
+  "elapsed_wall_s": 18994.262769092995,
+  "cases001_002_and_excluded003_unchanged": true
+}

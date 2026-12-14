@@ -1,0 +1,69 @@
+{
+  "recorded_at_UTC": "2026-11-30T03:57:01.015947+00:00",
+  "user_authorized_continuation": true,
+  "source_run": "/home/exouser/project/validation/stenosis_pilot/gpu_port/output/continuation_run_20261130T033432_344413Z",
+  "recorded_comparison_status": "FAIL",
+  "reclassified_as_PASS": false,
+  "scope": "Saved straight CY comparison only; new stenosis checks have no exception",
+  "authorization": "User explicitly accepted the reported minor saved straight-CY comparison exceedance for proceeding to bounded stenosis CPU/GPU tests; preserve original FAIL results and all new numerical/validity checks.",
+  "historical_failures": {
+    "8192": {
+      "mu_after_boundary_Pa_s": {
+        "max_absolute": 2.110330566962304e-07,
+        "max_scaled_relative": 1.31895660435144e-06,
+        "max_tolerance_ratio": 1.318948360924184,
+        "passed": false,
+        "max_absolute_location": {
+          "x_m": 0.060000000000000005,
+          "y_m": 0.0015,
+          "material": 4
+        },
+        "worst_ratio_location": {
+          "x_m": 0.060000000000000005,
+          "y_m": 0.0015,
+          "material": 4
+        }
+      },
+      "mu_collision_Pa_s": {
+        "max_absolute": 2.1092458069027487e-07,
+        "max_scaled_relative": 1.318278629314218e-06,
+        "max_tolerance_ratio": 1.3182703901242796,
+        "passed": false,
+        "max_absolute_location": {
+          "x_m": 0.060000000000000005,
+          "y_m": 0.0015,
+          "material": 4
+        },
+        "worst_ratio_location": {
+          "x_m": 0.060000000000000005,
+          "y_m": 0.0015,
+          "material": 4
+        }
+      }
+    },
+    "10240": {},
+    "12288": {}
+  },
+  "accepted_unique_cell_count": 1,
+  "cells_compared_per_checkpoint": 49049,
+  "failed_checkpoint_step": 8192,
+  "failed_time_s": 0.131072,
+  "failed_cell": {
+    "ix": 1000,
+    "iy": 25,
+    "x_m": 0.06,
+    "y_m": 0.0015,
+    "material": 4
+  },
+  "later_checkpoints_pass": [
+    10240,
+    12288
+  ],
+  "applies_to_new_test_failures": false,
+  "tolerances_changed": false,
+  "new_case_plan": [
+    "stenosis40 Newtonian ported CPU then GPU",
+    "stenosis40 CY ported CPU then GPU only if preceding new test passes"
+  ],
+  "no_steady_or_full_pilot_claim": true
+}

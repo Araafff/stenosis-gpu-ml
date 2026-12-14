@@ -1,0 +1,14 @@
+{
+  "continuum": {
+    "model": "CY",
+    "pressure_gradient_Pa_per_m": 93.1041483142827,
+    "Umean_m_per_s": 0.01,
+    "Umax_m_per_s": 0.013638977172382574,
+    "q_m2_per_s": 3e-05,
+    "wall_WSS_Pa": 0.13965622247142404,
+    "integrated_q_m2_per_s": 3e-05,
+    "tolerance_tightening_max_velocity_change_m_per_s": 1.6243950629046822e-14
+  },
+  "nodal_flux_normalization": 1.0004767629382865,
+  "discrete_q_m2_per_s": 2.9999999999999997e-05
+}

@@ -1,0 +1,27 @@
+{
+  "target_mean_percent": 44.51746593911901,
+  "target_scale_percent": 38.33923178038364,
+  "method": "StandardScaler",
+  "feature_order": [
+    "S_height_reduction",
+    "full_stenosis_length_m",
+    "Umean_m_per_s"
+  ],
+  "feature_units": [
+    "fraction",
+    "m",
+    "m/s"
+  ],
+  "means": [
+    0.3378378378378377,
+    0.004425675675675676,
+    0.09040540540540529
+  ],
+  "scales": [
+    0.10899132460232007,
+    0.000971493808080143,
+    0.07885051181840755
+  ],
+  "training_rows": 148,
+  "snapshot_sha256": "979ff99f4f5ec939c66643bb6db98505c717e701776bf51f6a08afacafacd731"
+}

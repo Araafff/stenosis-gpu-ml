@@ -1,0 +1,29 @@
+[
+  {
+    "N": 50,
+    "dx_m": 6e-05,
+    "dt_s": 2e-05,
+    "tau_infinity": 0.5550314465408805,
+    "tau_zero": 3.0157232704402515,
+    "lambda_lattice": 409999.99999999994,
+    "reference_Mach_estimate": 0.0022765188211814045
+  },
+  {
+    "N": 100,
+    "dx_m": 3e-05,
+    "dt_s": 1e-05,
+    "tau_infinity": 0.6100628930817611,
+    "tau_zero": 5.531446540880504,
+    "lambda_lattice": 819999.9999999999,
+    "reference_Mach_estimate": 0.0022765188211814045
+  },
+  {
+    "N": 200,
+    "dx_m": 1.5e-05,
+    "dt_s": 5e-06,
+    "tau_infinity": 0.7201257861635221,
+    "tau_zero": 10.562893081761008,
+    "lambda_lattice": 1639999.9999999998,
+    "reference_Mach_estimate": 0.0022765188211814045
+  }
+]

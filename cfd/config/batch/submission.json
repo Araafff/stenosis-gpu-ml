@@ -1,0 +1,21 @@
+{
+  "session_name": "dataset_batch_002_012",
+  "master_log": "/home/exouser/project/dataset/logs/batch_002_012_20261201T065211_120960796Z.master.log",
+  "status_log": "/home/exouser/project/dataset/logs/batch/batch_002_012_20261201T065211_120960796Z.status.json",
+  "authorized_cases": [
+    "case_002",
+    "case_003",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012"
+  ],
+  "submitted_UTC": "2026-12-01T06:52:12.708173+00:00",
+  "preparation_sha256": "7e0e0d1ba235bfb9c0d5b5779a6c1f576b7c9a202b8a528f1e8df2b9c160fab4",
+  "monitoring_requested": false
+}

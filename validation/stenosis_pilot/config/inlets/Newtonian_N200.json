@@ -1,0 +1,14 @@
+{
+  "continuum": {
+    "model": "Newtonian",
+    "pressure_gradient_Pa_per_m": 46.666666666666664,
+    "Umean_m_per_s": 0.01,
+    "Umax_m_per_s": 0.015,
+    "q_m2_per_s": 3e-05,
+    "wall_WSS_Pa": 0.06999999999999999,
+    "integrated_q_m2_per_s": 2.9999999999999997e-05,
+    "tolerance_tightening_max_velocity_change_m_per_s": 0.0
+  },
+  "nodal_flux_normalization": 1.0000250006250155,
+  "discrete_q_m2_per_s": 2.9999999999999997e-05
+}
